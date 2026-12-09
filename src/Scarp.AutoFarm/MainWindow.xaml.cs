@@ -29,8 +29,12 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         CurrentVersionText.Text = $"Yüklü sürüm: v{CurrentVersion}";
-        _timer.Tick += (_, _) => TimerText.Text = _stopwatch.Elapsed.ToString(@"hh\\:mm\\:ss");
-        Loaded += async (_, _) => await LoadDataAsync();
+        _timer.Tick += (_, _) => TimerText.Text = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss");
+        Loaded += async (_, _) =>
+        {
+            await LoadDataAsync();
+            await CheckForUpdatesAsync(showNoUpdateMessage: false);
+        };
     }
 
     private async Task LoadDataAsync()
@@ -177,6 +181,9 @@ public partial class MainWindow : Window
     }
 
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+        => await CheckForUpdatesAsync(showNoUpdateMessage: true);
+
+    private async Task CheckForUpdatesAsync(bool showNoUpdateMessage)
     {
         CheckUpdateButton.IsEnabled = false;
         InstallUpdateButton.IsEnabled = false;
@@ -203,7 +210,9 @@ public partial class MainWindow : Window
             else
             {
                 _availableRelease = null;
-                UpdateStatusText.Text = $"Uygulama güncel. Son yayın: {release.TagName}";
+                UpdateStatusText.Text = showNoUpdateMessage
+                    ? $"Uygulama güncel. Son yayın: {release.TagName}"
+                    : $"Güncel • Son yayın: {release.TagName}";
             }
         }
         catch (Exception ex)
@@ -238,12 +247,15 @@ public partial class MainWindow : Window
 
     private void RefreshSummary()
     {
+        var culture = CultureInfo.GetCultureInfo("tr-TR");
         var totalNet = _sessions.Sum(x => x.NetYang);
-        NetYangText.Text = totalNet.ToString("N0", CultureInfo.GetCultureInfo("tr-TR"));
+        NetYangText.Text = totalNet.ToString("N0", culture);
+        TodayNetText.Text = _sessions.Where(x => x.StartedAt.Date == DateTime.Today).Sum(x => x.NetYang).ToString("N0", culture);
+        WeekNetText.Text = _sessions.Where(x => x.StartedAt >= DateTime.Today.AddDays(-6)).Sum(x => x.NetYang).ToString("N0", culture);
         SessionCountText.Text = _sessions.Count.ToString(CultureInfo.GetCultureInfo("tr-TR"));
         HistoryText.Text = _sessions.Count == 0
             ? "Henüz kayıt yok."
             : string.Join(Environment.NewLine, _sessions.Take(5).Select(x =>
-                $"{x.StartedAt:dd.MM.yyyy HH:mm}  •  {x.Duration:hh\\:mm\\:ss}  •  {x.NetYang:N0} Yang  •  {x.Area}"));
+                $"{x.StartedAt:dd.MM.yyyy HH:mm}  •  {x.Duration:hh\:mm\:ss}  •  {x.NetYang:N0} Yang  •  {x.Area}"));
     }
 }
