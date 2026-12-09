@@ -1,0 +1,143 @@
+<Window x:Class="Scarp.AutoFarm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SCARP AUTO FARM" Height="790" Width="1240" MinHeight="700" MinWidth="1080"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#10141C" BorderBrush="#202735" BorderThickness="0,0,1,0">
+            <DockPanel Margin="20">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,34">
+                        <Border Width="38" Height="38" Background="{StaticResource AccentBrush}" CornerRadius="10">
+                            <TextBlock Text="S" FontSize="23" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="SCARP" FontSize="18" FontWeight="Bold" CharacterSpacing="90"/>
+                            <TextBlock Text="AUTO FARM" FontSize="10" Foreground="{StaticResource MutedBrush}" CharacterSpacing="160"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="ÇALIŞMA ALANI" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="4,0,0,12"/>
+                    <Border Background="#29202A" CornerRadius="8" Padding="12" Margin="0,0,0,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="▦" Foreground="#FF6872" FontSize="17" Margin="0,0,12,0"/>
+                            <TextBlock Text="Genel Bakış" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border CornerRadius="8" Padding="12" Margin="0,0,0,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="◷" Foreground="{StaticResource MutedBrush}" FontSize="17" Margin="0,0,12,0"/>
+                            <TextBlock Text="Oturum Takibi" Foreground="#C1C8D4"/>
+                        </StackPanel>
+                    </Border>
+                    <Border CornerRadius="8" Padding="12" Margin="0,0,0,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="◇" Foreground="{StaticResource MutedBrush}" FontSize="17" Margin="0,0,12,0"/>
+                            <TextBlock Text="Kazanç Analizi" Foreground="#C1C8D4"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="UYGULAMA" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" Margin="4,28,0,12"/>
+                    <Border CornerRadius="8" Padding="12">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙" Foreground="{StaticResource MutedBrush}" FontSize="17" Margin="0,0,12,0"/>
+                            <TextBlock Text="Ayarlar" Foreground="#C1C8D4"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,8">
+                    <Border Height="1" Background="#252D3A" Margin="0,0,0,14"/>
+                    <TextBlock Text="SCARP AUTO FARM" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Text="v0.1.0 • EARLY ACCESS" FontSize="9" Foreground="#626D7E" Margin="0,4,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="34,28,34,30">
+                <DockPanel Margin="0,0,0,28">
+                    <StackPanel>
+                        <TextBlock Text="Genel Bakış" FontSize="27" FontWeight="Bold"/>
+                        <TextBlock Text="Metin2 farm oturumunu ve kazancını tek yerden takip et." Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <Border DockPanel.Dock="Right" Background="#17251F" CornerRadius="20" Padding="12,7" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="#4CD38A" Margin="0,0,8,0"/>
+                            <TextBlock Text="YARDIMCI MOD AKTİF" FontSize="10" Foreground="#78DDA5" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+                <Border Background="#171D28" CornerRadius="14" Padding="22" Margin="0,0,0,18">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="FARM OTURUMU" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="Bold" CharacterSpacing="120"/>
+                            <TextBlock x:Name="SessionStatusText" Text="Henüz oturum başlatılmadı" FontSize="17" FontWeight="SemiBold" Margin="0,9,0,4"/>
+                            <TextBlock x:Name="TimerText" Text="00:00:00" FontSize="38" FontWeight="Bold" FontFamily="Consolas"/>
+                            <TextBlock Text="Süre yalnızca uygulama içindeki oturumu ölçer." Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Width="160">
+                            <Button x:Name="StartButton" Content="▶  FARM'I BAŞLAT" Background="{StaticResource AccentBrush}" Click="StartButton_Click" Margin="0,0,0,10"/>
+                            <Button x:Name="StopButton" Content="■  OTURUMU BİTİR" IsEnabled="False" Click="StopButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Text="OTURUM BİLGİLERİ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" CharacterSpacing="130" Margin="2,6,0,12"/>
+                <UniformGrid Columns="3" Rows="1" Margin="0,0,0,20">
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="16" Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="Sunucu" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                            <TextBlock Text="TR Ezel" FontSize="20" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <TextBlock Text="Resmî TR sunucusu" Foreground="#667184" FontSize="10" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="16" Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="Net Yang" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                            <TextBlock x:Name="NetYangText" Text="0" FontSize="20" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <TextBlock Text="Toplam gelir - gider" Foreground="#667184" FontSize="10" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="Tamamlanan oturum" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                            <TextBlock x:Name="SessionCountText" Text="0" FontSize="20" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <TextBlock Text="Kaydedilen kayıt" Foreground="#667184" FontSize="10" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="20" Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="OTURUM NOTLARI" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="Karakter" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,16,0,6"/>
+                            <TextBox x:Name="CharacterBox" Text=""/>
+                            <TextBlock Text="Farm bölgesi" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,12,0,6"/>
+                            <TextBox x:Name="AreaBox" Text=""/>
+                            <TextBlock Text="Bu alanlar yalnızca kişisel oturum kaydına eklenir." Foreground="#687487" FontSize="10" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="YANG HESABI" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="Kazanılan Yang" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,16,0,6"/>
+                            <TextBox x:Name="EarnedBox" Text="0"/>
+                            <TextBlock Text="Harcanan Yang" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,12,0,6"/>
+                            <TextBox x:Name="SpentBox" Text="0"/>
+                            <Button Content="HESABI GÜNCELLE" Click="UpdateEarnings_Click" Background="#30394A" Margin="0,14,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="20" Margin="0,18,0,0">
+                    <DockPanel>
+                        <StackPanel>
+                            <TextBlock Text="SON OTURUMLAR" FontSize="14" FontWeight="Bold"/>
+                            <TextBlock Text="Kaydedilen farm geçmişin burada görünür." Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <TextBlock x:Name="HistoryText" Text="Henüz kayıt yok." Foreground="{StaticResource MutedBrush}" DockPanel.Dock="Bottom" Margin="0,16,0,0" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </Border>
+                <TextBlock Text="SCARP AUTO FARM • OYUN DIŞI YARDIMCI UYGULAMA" Foreground="#566174" FontSize="9" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
