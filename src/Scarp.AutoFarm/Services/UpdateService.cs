@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -92,7 +93,9 @@ try {
             UseShellExecute = false,
             CreateNoWindow = true
         };
-        Process.Start(start) ?? throw new InvalidOperationException("Güncelleme işlemi başlatılamadı.");
+        var updaterProcess = Process.Start(start);
+        if (updaterProcess is null)
+            throw new InvalidOperationException("Güncelleme işlemi başlatılamadı.");
     }
 
     public sealed class ReleaseInfo
