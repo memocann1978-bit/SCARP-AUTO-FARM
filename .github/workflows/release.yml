@@ -2,8 +2,7 @@ name: Release Windows App
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [ main ]
 
 permissions:
   contents: write
@@ -19,11 +18,15 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Publish self-contained Windows x64
-        run: dotnet publish .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
+        run: dotnet publish .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj --configuration Release --runtime win-x64 --self-contained true -p:Version=0.2.${{ github.run_number }} -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
       - name: Package release
         run: Compress-Archive -Path .\publish\* -DestinationPath .\SCARP-AutoFarm-win-x64.zip -Force
-      - name: Create GitHub release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v0.2.${{ github.run_number }}
+          name: SCARP AUTO FARM v0.2.${{ github.run_number }}
+          target_commitish: main
           generate_release_notes: true
+          make_latest: true
           files: SCARP-AutoFarm-win-x64.zip
