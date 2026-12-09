@@ -12,13 +12,18 @@ Windows 10/11 için Metin2 TR Ezel oyuncularına yönelik oyun dışı farm otur
 - Uygulama açılışında otomatik güncelleme denetimi ve manuel kontrol
 - GitHub Releases üzerinden sürüm notlarını görme, paketi indirme ve SHA-256 özeti mevcutsa doğrulama
 - Güncelleme sırasında uygulamayı kapatıp dosyaları yenileme ve yeniden başlatma
-- GitHub Actions ile Windows x64 derleme ve sürüm paketi oluşturma
+- Her ana dal güncellemesinde Windows x64 sürümünü otomatik yayımlayan GitHub Actions
 
 ## Teknoloji ve veri
 - C# / WPF / .NET 8
 - Windows x64 self-contained yayın; hedef bilgisayarda ayrıca .NET kurulumu gerektirmez
 - Oturum verisi: `%LOCALAPPDATA%\SCARP\AutoFarm\sessions.json`
 - Envanter verisi: `%LOCALAPPDATA%\SCARP\AutoFarm\inventory.json`
+
+## İndirme ve güncelleme
+En son Windows paketini GitHub Releases sayfasından indirebilirsin. Uygulama açıldığında sürümü otomatik denetler; ayrıca Güncelleme Merkezi içinden elle kontrol edebilir ve yeni sürümü uygulamanın içinden kurabilirsin.
+
+İlk kurulumda ZIP dosyasını yazma iznin olan bir klasöre çıkar (ör. `%LOCALAPPDATA%\Programs\SCARP-AutoFarm`) ve `SCARP.AutoFarm.exe` dosyasını çalıştır. Program Files gibi yönetici izni isteyen klasörlerde uygulama içi güncelleme başarısız olabilir.
 
 ## Geliştirme
 Windows 10/11 ve .NET 8 SDK:
@@ -27,14 +32,6 @@ dotnet restore .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj
 dotnet build .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj -c Release
 dotnet run --project .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj
 ```
-
-## Windows sürümü yayınlama
-Her `v*` etiketi bir GitHub Release üretir:
-```powershell
-git tag v0.2.0
-git push origin v0.2.0
-```
-Release workflow `SCARP-AutoFarm-win-x64.zip` paketini oluşturur. Uygulama içi güncelleyici paketi GitHub Releases API üzerinden bulur ve indirir. Güncelleyicinin dosyaları değiştirebilmesi için uygulamayı yazma izni olan bir klasörde çalıştır; örneğin `%LOCALAPPDATA%\Programs\SCARP-AutoFarm`. Program Files gibi yönetici izni isteyen konumlarda güncelleme başarısız olabilir.
 
 ## Yol haritası
 - [x] Premium WPF dashboard
