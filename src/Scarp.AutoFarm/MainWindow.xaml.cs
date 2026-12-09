@@ -109,6 +109,8 @@ public partial class MainWindow : Window
 
     private bool TryReadYang(out long earned, out long spent)
     {
+        earned = 0;
+        spent = 0;
         var culture = CultureInfo.GetCultureInfo("tr-TR");
         return long.TryParse(EarnedBox.Text, NumberStyles.Integer, culture, out earned)
             && earned >= 0
