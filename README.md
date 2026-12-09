@@ -1,43 +1,50 @@
 # SCARP AUTO FARM
 
-Windows için Metin2 TR Ezel oyuncularına yönelik oyun dışı farm takip ve analiz yardımcısı.
+Windows 10/11 için Metin2 TR Ezel oyuncularına yönelik oyun dışı farm oturumu, kazanç ve envanter takip uygulaması.
 
-> Bu proje oyun istemcisine müdahale etmez; oyun belleğini okumaz, paket göndermez, anti-cheat atlatmaz ve karakteri otomatik kontrol etmez. Oturum, Yang ve kişisel not takibi sağlar.
+> Güvenli kullanım: Oyun belleği okunmaz, paket gönderilmez, anti-cheat atlatılmaz ve karakter otomatik kontrol edilmez. Tüm veriler kullanıcı tarafından girilir.
 
-## Teknoloji
-- C# / WPF
-- .NET 8 (Windows)
-- Yerel JSON dosyası ile oturum saklama
+## Özellikler
+- Farm oturumu kronometresi, karakter ve bölge notları
+- Yang gelir/gider ve toplam, günlük, son 7 gün net kazanç istatistikleri
+- Oturum geçmişi ve yerel kayıt
+- Envanter ve iksir miktarı takibi; minimum miktar uyarısı
+- Uygulama açılışında otomatik güncelleme denetimi ve manuel kontrol
+- GitHub Releases üzerinden sürüm notlarını görme, paketi indirme ve SHA-256 özeti mevcutsa doğrulama
+- Güncelleme sırasında uygulamayı kapatıp dosyaları yenileme ve yeniden başlatma
+- GitHub Actions ile Windows x64 derleme ve sürüm paketi oluşturma
 
-## İlk sürüm özellikleri
-- Farm oturumu başlatma / bitirme ve kronometre
-- Karakter ve farm bölgesi notları
-- Yang gelir-gider ve net kazanç hesabı
-- Son oturumların yerel geçmişi
-- Veriler `%LOCALAPPDATA%\SCARP\AutoFarm\sessions.json` altında saklanır
+## Teknoloji ve veri
+- C# / WPF / .NET 8
+- Windows x64 self-contained yayın; hedef bilgisayarda ayrıca .NET kurulumu gerektirmez
+- Oturum verisi: `%LOCALAPPDATA%\SCARP\AutoFarm\sessions.json`
+- Envanter verisi: `%LOCALAPPDATA%\SCARP\AutoFarm\inventory.json`
 
 ## Geliştirme
-Windows 10/11 üzerinde .NET 8 SDK ve Windows Desktop Runtime gerekir.
-
+Windows 10/11 ve .NET 8 SDK:
 ```powershell
-dotnet build .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj
+dotnet restore .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj
+dotnet build .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj -c Release
 dotnet run --project .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj
 ```
 
-## Yayınlama
+## Windows sürümü yayınlama
+Her `v*` etiketi bir GitHub Release üretir:
 ```powershell
-dotnet publish .\src\Scarp.AutoFarm\Scarp.AutoFarm.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+git tag v0.2.0
+git push origin v0.2.0
 ```
-
-Çıktı `src/Scarp.AutoFarm/bin/Release/net8.0-windows/win-x64/publish/` altında oluşur.
+Release workflow `SCARP-AutoFarm-win-x64.zip` paketini oluşturur. Uygulama içi güncelleyici paketi GitHub Releases API üzerinden bulur ve indirir. Güncelleyicinin dosyaları değiştirebilmesi için uygulamayı yazma izni olan bir klasörde çalıştır; örneğin `%LOCALAPPDATA%\Programs\SCARP-AutoFarm`. Program Files gibi yönetici izni isteyen konumlarda güncelleme başarısız olabilir.
 
 ## Yol haritası
-- [x] İlk WPF dashboard
+- [x] Premium WPF dashboard
 - [x] Oturum kronometresi ve geçmiş
-- [x] Yang gelir-gider takibi
-- [ ] Günlük / haftalık istatistik grafikleri
-- [ ] Envanter ve iksir için manuel takip / hatırlatıcılar
-- [ ] Bildirim ve ayarlar ekranı
-- [ ] Otomatik testler ve CI derlemesi
+- [x] Yang gelir-gider / günlük / haftalık özet
+- [x] Envanter ve iksir takibi / kritik seviye göstergesi
+- [x] Uygulama içi GitHub güncelleme denetimi ve indirme
+- [x] Windows x64 yayın otomasyonu
+- [ ] İstatistik grafikleri ve dışa aktarma
+- [ ] Hatırlatıcı bildirimleri ve kullanıcı ayarları
+- [ ] Otomatik testler ve imzalı kurulum paketi
 
 SCARP • Built for focused farming.
