@@ -256,6 +256,6 @@ public partial class MainWindow : Window
         HistoryText.Text = _sessions.Count == 0
             ? "Henüz kayıt yok."
             : string.Join(Environment.NewLine, _sessions.Take(5).Select(x =>
-                $"{x.StartedAt:dd.MM.yyyy HH:mm}  •  {x.Duration:hh\:mm\:ss}  •  {x.NetYang:N0} Yang  •  {x.Area}"));
+                $"{x.StartedAt:dd.MM.yyyy HH:mm}  •  {x.Duration:hh\\:mm\\:ss}  •  {x.NetYang:N0} Yang  •  {x.Area}"));
     }
 }
